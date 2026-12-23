@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard · NJIT Housing Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NJIT Housing Portal · Maple Hall Study Lounges</title>
+  <meta name="description" content="Student demo for reserving Maple Hall study lounges.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B2BE0'/%3E%3Cpath d='M8 24V9l8 8 8-8v15' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
-<body data-page="dashboard">
-<div id="app"><noscript>Please turn on JavaScript to use the housing portal.</noscript></div>
-<script src="app.js"></script>
+<body>
+  <div id="app"><p style="padding:40px;font-family:sans-serif">Loading…</p></div>
+  <noscript>Please turn on JavaScript to use this site.</noscript>
+  <script src="app.js?v=5"></script>
+  <script>
+    window.addEventListener("load", function () {
+      var problems = [];
+      if (!window.mapleReady) problems.push("app.js is missing or was not pasted completely.");
+      if (!getComputedStyle(document.documentElement).getPropertyValue("--purple").trim())
+        problems.push("style.css is missing or was not pasted completely.");
+      if (!problems.length) return;
+      var box = document.createElement("div");
+      box.style.cssText = "margin:20px;padding:20px;border:2px solid #DC3027;border-radius:12px;background:#FDE6E4;font:16px sans-serif";
+      box.textContent = "Setup problem: " + problems.join(" ");
+      document.body.insertBefore(box, document.body.firstChild);
+    });
+  </script>
 </body>
 </html>
